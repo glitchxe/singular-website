@@ -171,6 +171,47 @@
     .pillar-card, .prog-card, .diff-item, .inst-tag,
     .cta-card, .stat-cell { cursor: pointer; }
 
+    /* LINKEDIN-POSTS:CSS:START — to remove the feature, delete every block marked LINKEDIN-POSTS (CSS, HTML, JS) */
+    .li-posts[hidden] { display: none; }
+    .li-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 24px; flex-wrap: wrap; margin-bottom: 40px;
+    }
+    .li-controls { display: flex; gap: 10px; }
+    .li-arrow {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--border-md); background: transparent;
+      color: var(--text-1); display: grid; place-items: center;
+      transition: border-color 0.25s, opacity 0.25s;
+    }
+    .li-arrow:hover:not(:disabled) { border-color: var(--border-hover); }
+    .li-arrow:disabled { opacity: 0.3; cursor: default; }
+    .li-track {
+      display: flex; align-items: flex-start; gap: 20px; overflow-x: auto;
+      scroll-snap-type: x mandatory; scrollbar-width: none;
+      -webkit-overflow-scrolling: touch; padding-bottom: 4px;
+    }
+    .li-track::-webkit-scrollbar { display: none; }
+    .li-card {
+      flex: 0 0 min(504px, 88%); scroll-snap-align: start;
+      position: relative; height: 264px;
+      background: #fff; border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--border); transition: border-color 0.25s;
+    }
+    .li-card:hover { border-color: var(--border-hover); }
+    .li-card iframe { display: block; width: 100%; border: 0; }
+    .li-link { position: absolute; inset: 0; z-index: 1; border-radius: 8px; }
+    .li-link:focus-visible { outline: 2px solid #ffb700; outline-offset: -2px; }
+    .li-dots { display: flex; justify-content: center; gap: 2px; margin-top: 20px; }
+    .li-dot {
+      width: 24px; height: 24px; padding: 8px; border: 0;
+      background: var(--border-md); background-clip: content-box;
+      border-radius: 50%;
+    }
+    .li-dot[aria-current="true"] { background-color: var(--text-1); }
+    .li-cta { margin-top: 32px; text-align: center; }
+    /* LINKEDIN-POSTS:CSS:END */
+
     /* ── prefers-reduced-motion (skill checklist) ── */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1686,6 +1727,56 @@
   </div>
 </section>
 
+<!-- LINKEDIN-POSTS:HTML:START — hidden until at least one valid post exists in #liPostsData. Remove this whole block (and the CSS/JS blocks marked LINKEDIN-POSTS) to undo. -->
+<div id="liPosts" class="li-posts" hidden>
+  <div class="divider"></div>
+  <section id="linkedin" aria-labelledby="liTitle">
+    <div class="container">
+      <div class="li-head reveal">
+        <div>
+          <div class="section-eyebrow">LinkedIn</div>
+          <h2 class="section-h2" id="liTitle" style="margin-bottom:0"
+              data-es="Últimas publicaciones"
+              data-en="Latest posts">Últimas publicaciones</h2>
+        </div>
+        <div class="li-controls" id="liControls">
+          <button type="button" class="li-arrow" id="liPrev" aria-label="Anterior / Previous">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="li-arrow" id="liNext" aria-label="Siguiente / Next">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="li-track reveal d1" id="liTrack" tabindex="0" role="group" aria-roledescription="carousel" aria-label="LinkedIn"></div>
+      <div class="li-dots" id="liDots"></div>
+
+      <div class="li-cta reveal d2">
+        <a href="https://www.linkedin.com/company/singular-foundation/" target="_blank" rel="noopener"
+           class="btn-ghost"
+           data-es="Seguir a SINGULAR en LinkedIn →"
+           data-en="Follow SINGULAR on LinkedIn →">Seguir a SINGULAR en LinkedIn →</a>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    HOW TO ADD A POST: on LinkedIn open the post → ⋯ → "Embed this post" → "Embed with less text".
+    From the code you receive, copy only the src="…" URL into a new {"src": "…", "height": N} entry below
+    (height = the iframe height attribute). Newest first. Only https://www.linkedin.com/embed/feed/update/urn:li:… URLs are accepted.
+    Example: {"src":"https://www.linkedin.com/embed/feed/update/urn:li:share:1234567890123456789","height":570}
+  -->
+  <script type="application/json" id="liPostsData">[
+    {"src":"https://www.linkedin.com/embed/feed/update/urn:li:share:7539008968376094720?collapsed=1","height":264},
+    {"src":"https://www.linkedin.com/embed/feed/update/urn:li:share:7533227110526521344?collapsed=1","height":264},
+    {"src":"https://www.linkedin.com/embed/feed/update/urn:li:share:7532167021166268417?collapsed=1","height":264},
+    {"src":"https://www.linkedin.com/embed/feed/update/urn:li:share:7531411491414196225?collapsed=1","height":264},
+    {"src":"https://www.linkedin.com/embed/feed/update/urn:li:share:7529194700205957121?collapsed=1","height":670}
+  ]</script>
+</div>
+<!-- LINKEDIN-POSTS:HTML:END -->
+
 <!-- ═══════════════════════ FINAL CTA ════════════════════════════════ -->
 <section class="final-cta">
   <div class="final-glow"></div>
@@ -1823,6 +1914,88 @@
     document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
     if (!isOpen) item.classList.add('open');
   }
+
+  /* LINKEDIN-POSTS:JS:START — carousel of LinkedIn official embeds; does nothing if #liPostsData is empty */
+  (function () {
+    var wrap = document.getElementById('liPosts');
+    var dataEl = document.getElementById('liPostsData');
+    if (!wrap || !dataEl) return;
+    var data;
+    try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    var valid = /^https:\/\/www\.linkedin\.com\/embed\/feed\/update\/urn:li:(share|ugcPost|activity):\d+(\?[\w=&%.\-]*)?$/;
+    var posts = (Array.isArray(data) ? data : []).filter(function (p) {
+      return p && typeof p.src === 'string' && valid.test(p.src);
+    });
+    if (!posts.length) return;
+
+    var track = document.getElementById('liTrack');
+    var dots = document.getElementById('liDots');
+    var prev = document.getElementById('liPrev');
+    var next = document.getElementById('liNext');
+    var controls = document.getElementById('liControls');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    posts.forEach(function (p, i) {
+      var h = Math.min(Math.max(parseInt(p.height, 10) || 570, 300), 1000);
+      var card = document.createElement('div');
+      card.className = 'li-card';
+      var f = document.createElement('iframe');
+      f.src = p.src; f.height = h; f.loading = 'lazy';
+      f.setAttribute('allowfullscreen', '');
+      f.title = (typeof p.title === 'string' && p.title) ? p.title : 'Publicación de LinkedIn de SINGULAR / SINGULAR LinkedIn post';
+      f.tabIndex = -1;
+      card.appendChild(f);
+      /* transparent overlay: the whole card opens the post on LinkedIn */
+      var urn = p.src.match(/urn:li:(?:share|ugcPost|activity):\d+/)[0];
+      var a = document.createElement('a');
+      a.className = 'li-link';
+      a.href = 'https://www.linkedin.com/feed/update/' + urn + '/';
+      a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', 'Ver publicación en LinkedIn / View post on LinkedIn');
+      card.appendChild(a);
+      track.appendChild(card);
+      var d = document.createElement('button');
+      d.type = 'button'; d.className = 'li-dot';
+      d.setAttribute('aria-label', (i + 1) + ' / ' + posts.length);
+      d.addEventListener('click', function () { goTo(i); });
+      dots.appendChild(d);
+    });
+
+    function step() {
+      var c = track.firstElementChild;
+      return c ? c.getBoundingClientRect().width + 20 : track.clientWidth;
+    }
+    function goTo(i) {
+      track.scrollTo({ left: i * step(), behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function update() {
+      var scrollable = track.scrollWidth > track.clientWidth + 2;
+      controls.style.display = dots.style.display = scrollable ? '' : 'none';
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      var idx = Math.round(track.scrollLeft / step());
+      Array.prototype.forEach.call(dots.children, function (d, i) {
+        d.setAttribute('aria-current', i === idx ? 'true' : 'false');
+      });
+    }
+    var ticking = false;
+    track.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }); });
+    next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+    });
+
+    wrap.hidden = false;
+    update();
+  })();
+  /* LINKEDIN-POSTS:JS:END */
 </script>
 
 </body>
